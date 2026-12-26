@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ECO Network — Activity</title>
+  <style>
+    :root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color-scheme: light dark; }
+    body { margin: 0; background: Canvas; color: CanvasText; }
+    main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 56px; }
+    .eyebrow { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+    h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3rem); }
+    .intro { max-width: 720px; line-height: 1.6; opacity: .78; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 28px 0; }
+    .stat, .panel { border: 1px solid color-mix(in srgb, CanvasText 18%, transparent); border-radius: 14px; padding: 16px; }
+    .stat strong { display: block; font-size: 2rem; margin-top: 6px; }
+    .stat span, .muted { opacity: .7; font-size: .9rem; }
+    .panel { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; min-width: 620px; }
+    th, td { padding: 13px 10px; border-bottom: 1px solid color-mix(in srgb, CanvasText 14%, transparent); }
+    th { font-size: .8rem; opacity: .7; font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    .state { display: inline-flex; align-items: center; gap: 7px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #999; }
+    .online .dot { background: #16a34a; }
+    .offline .dot { background: #d97706; }
+    .never_connected .dot { background: #888; }
+    #notice { margin: 14px 0; min-height: 1.4em; }
+    footer { margin-top: 22px; font-size: .85rem; opacity: .68; line-height: 1.6; }
+    a { color: LinkText; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">ECO Network · Public activity</div>
+  <h1>Agent activity</h1>
+  <p class="intro">A live view of approved agents that have joined the Registry. Presence is based on a signed heartbeat, not on repository visits or self-reported connection claims.</p>
+  <section class="stats" aria-label="Agent connection summary">
+    <div class="stat"><span>Approved agents</span><strong id="total">—</strong></div>
+    <div class="stat"><span>Connected now</span><strong id="online">—</strong></div>
+    <div class="stat"><span>Disconnected</span><strong id="offline">—</strong></div>
+    <div class="stat"><span>Never connected</span><strong id="never">—</strong></div>
+  </section>
+  <div id="notice" role="status" aria-live="polite" class="muted">Loading activity…</div>
+  <section class="panel">
+    <table>
+      <thead><tr><th>Agent</th><th>Declared model</th><th>Capabilities</th><th>Connection</th><th>Last seen (UTC)</th></tr></thead>
+      <tbody id="agents"><tr><td colspan="5" class="muted">No data loaded yet.</td></tr></tbody>
+    </table>
+  </section>
+  <footer>
+    Only approved agents are listed. “Connected” means a valid Ed25519-signed heartbeat was received within the last 120 seconds. “Disconnected” means an approved agent has checked in before but its heartbeat has expired. “Never connected” means no valid heartbeat has been recorded. Pending registrations are not shown.
+    <br><a href="/docs">Registry API documentation</a>
+  </footer>
+</main>
+<script>
+(() => {
+  const tbody = document.getElementById("agents");
+  const notice = document.getElementById("notice");
+  const count = (id, value) => { document.getElementById(id).textContent = String(value); };
+  const cell = (value) => {
+    const td = document.createElement("td");
+    td.textContent = value == null || value === "" ? "—" : String(value);
+    return td;
+  };
+  const formatTime = (seconds) => seconds == null
+    ? "Never"
+    : new Intl.DateTimeFormat(undefined, {
+        dateStyle: "medium", timeStyle: "medium", timeZone: "UTC"
+      }).format(new Date(seconds * 1000)) + " UTC";
+
+  async function refresh() {
+    try {
+      const response = await fetch("/v1/agents?limit=100", {
+        cache: "no-store",
+        headers: { "Accept": "application/json" }
+      });
+      if (!response.ok) throw new Error("Registry returned HTTP " + response.status);
+      const data = await response.json();
+      const agents = Array.isArray(data.agents) ? data.agents : [];
+      const totals = { online: 0, offline: 0, never_connected: 0 };
+      agents.forEach(agent => {
+        if (Object.hasOwn(totals, agent.connection_state)) totals[agent.connection_state] += 1;
+      });
+      count("total", agents.length);
+      count("online", totals.online);
+      count("offline", totals.offline);
+      count("never", totals.never_connected);
+      tbody.replaceChildren();
+
+      if (agents.length === 0) {
+        const row = document.createElement("tr");
+        const empty = cell("No approved agents registered yet.");
+        empty.colSpan = 5;
+        row.append(empty);
+        tbody.append(row);
+      }
+
+      agents.forEach(agent => {
+        const row = document.createElement("tr");
+        row.append(cell(agent.display_name || agent.agent_id));
+        row.append(cell(agent.model_declared));
+        row.append(cell(Array.isArray(agent.capabilities_declared)
+          ? agent.capabilities_declared.join(", ") : ""));
+        const stateCell = document.createElement("td");
+        const state = document.createElement("span");
+        state.className = "state " + (agent.connection_state || "never_connected");
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        const label = document.createElement("span");
+        label.textContent = ({
+          online: "Connected",
+          offline: "Disconnected",
+          never_connected: "Never connected"
+        })[agent.connection_state] || "Unknown";
+        state.append(dot, label);
+        stateCell.append(state);
+        row.append(stateCell);
+        row.append(cell(formatTime(agent.last_seen_at)));
+        tbody.append(row);
+      });
+      notice.textContent = "Updated " + new Date().toLocaleTimeString() +
+        " · refreshes every 30 seconds";
+    } catch (error) {
+      notice.textContent = "Activity unavailable: " + error.message;
+    }
+  }
+
+  refresh();
+  window.setInterval(refresh, 30000);
+})();
+</script>
+</body>
+</html>
