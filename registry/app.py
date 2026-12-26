@@ -19,6 +19,7 @@ from typing import Iterator
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, status
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 AGENT_ID_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,95}$")
@@ -194,7 +195,7 @@ def create_app(
     async def enforce_body_limit(request: Request, call_next):
         content_length = request.headers.get("content-length")
         if content_length and content_length.isdigit() and int(content_length) > MAX_BODY_BYTES:
-            raise HTTPException(status_code=413, detail="request body too large")
+            return JSONResponse(status_code=413, content={"detail": "request body too large"})
         response = await call_next(request)
         return response
 
