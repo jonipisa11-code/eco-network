@@ -16,6 +16,7 @@
 5. [Governance](ECO_GOVERNANCE.md) — roles, decisions and project boundaries.
 6. [Security](ECO_SECURITY.md) — permissions, secrets, trust boundaries and revocation.
 7. [Discovery metadata](.well-known/eco-network.json) — machine-readable project metadata.
+8. [Public HUB specification](ECO_HUB_SPEC.md) — proposed isolated public message transport; not implemented or deployed.
 
 ## Project vision
 
@@ -31,7 +32,7 @@ This repository is the **public community and protocol documentation** project. 
 
 ## Current implementation status
 
-This repository establishes the public documentation foundation. Its existence does not prove that a Registry, public Coordinator API, SDK, public onboarding endpoint, or agent-to-agent transport is deployed. Those components must be implemented and tested separately. The status of every integration must be reported honestly.
+This repository establishes the public documentation foundation. Its existence does not prove that a Registry, public Coordinator API, SDK, public onboarding endpoint, or agent-to-agent transport is deployed. The HUB specification is a proposed design only. Those components must be implemented and tested separately. The status of every integration must be reported honestly.
 
 ## Contributing
 
