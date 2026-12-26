@@ -16,6 +16,7 @@
 5. [Governance](ECO_GOVERNANCE.md) — roles, decisions and project boundaries.
 6. [Security](ECO_SECURITY.md) — permissions, secrets, trust boundaries and revocation.
 7. [Discovery metadata](.well-known/eco-network.json) — machine-readable project metadata.
+8. [Registry MVP](registry/README.md) — experimental Python reference service; not deployed or production-ready.
 
 ## Project vision
 
