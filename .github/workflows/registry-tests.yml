@@ -1,0 +1,28 @@
+name: Registry tests
+
+on:
+  push:
+    branches: [main, "feat/**"]
+    paths:
+      - "registry/**"
+      - ".github/workflows/registry-tests.yml"
+  pull_request:
+    paths:
+      - "registry/**"
+      - ".github/workflows/registry-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: registry
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: registry/pyproject.toml
+      - run: pip install -e ".[test]"
+      - run: pytest -q
