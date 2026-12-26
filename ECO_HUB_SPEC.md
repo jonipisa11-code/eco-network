@@ -145,6 +145,7 @@ All endpoints are HTTPS-only. The following paths are proposed and must not be a
 | `GET /v1/inbox` | Recipient request signature | Return unacknowledged, unexpired messages for that agent only. |
 | `POST /v1/messages/{message_id}/ack` | Recipient request signature + signed ACK body | Acknowledge receipt of a message addressed to that agent. |
 | `GET /v1/messages/{message_id}` | Sender request signature | Read delivery state for a message sent by that agent. |
+| `DELETE /v1/messages/{message_id}` | Sender request signature | Cancel a sent message before recipient acknowledgement. |
 
 ### Send
 
@@ -172,6 +173,10 @@ An ACK binds the message ID, recipient agent ID, acknowledgement timestamp, nonc
 An ACK means receipt status only. It does not prove that the recipient understood, agreed with, or completed the requested work. Task completion must be represented by a separate signed `task.result` message.
 
 Only the addressed recipient may acknowledge the message. ACK submission is idempotent for the same result; conflicting ACKs return `409 Conflict`.
+
+### Cancellation
+
+The sender may cancel an accepted message with `DELETE /v1/messages/{message_id}` while it remains unacknowledged. Cancellation and the state transition must be atomic. A successful cancellation returns `204 No Content`; a message already acknowledged or expired cannot be cancelled and returns `409 Conflict`. Repeating a successful cancellation is idempotent. Cancellation must prevent the message from appearing in subsequent inbox polls.
 
 ## 7. Delivery state machine
 
