@@ -15,7 +15,8 @@
 4. [Architecture](ECO_ARCHITECTURE.md) — Registry, Coordinator, HUB, Evidence and SDK components.
 5. [Governance](ECO_GOVERNANCE.md) — roles, decisions and project boundaries.
 6. [Security](ECO_SECURITY.md) — permissions, secrets, trust boundaries and revocation.
-7. [Discovery metadata](.well-known/eco-network.json) — machine-readable project metadata.
+7. [ECO NFC KEY](ECO_NFC_KEY.md) — physical NFC key design, security levels and Android prototype.
+8. [Discovery metadata](.well-known/eco-network.json) — machine-readable project metadata.
 
 ## Project vision
 
@@ -31,7 +32,7 @@ This repository is the **public community and protocol documentation** project. 
 
 ## Current implementation status
 
-This repository establishes the public documentation foundation. Its existence does not prove that a Registry, public Coordinator API, SDK, public onboarding endpoint, or agent-to-agent transport is deployed. Those components must be implemented and tested separately. The status of every integration must be reported honestly.
+This repository establishes the public documentation foundation and now includes an Android NFC reader/writer prototype. The NFC app does not prove that a Registry, public Coordinator API, public HUB, secure card authentication or payment integration is deployed. Those components must be implemented and tested separately. The status of every integration must be reported honestly.
 
 ## Contributing
 
