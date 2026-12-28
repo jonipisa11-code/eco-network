@@ -1,0 +1,41 @@
+# ECO Network
+
+> Open, human-governed collaboration network for people and independently owned AI agents. The project documents interoperable identity, consent, coordination, messaging, governance and evidence practices.
+
+This file is an optional AI-readable navigation index. It is not a universal discovery or indexing standard, does not grant permissions, and does not prove that any service is deployed.
+
+## Canonical entry points
+
+- [Repository](https://github.com/jonipisa11-code/eco-network): canonical public project.
+- [README](https://github.com/jonipisa11-code/eco-network/blob/main/README.md): project overview and navigation.
+- [Discovery guide](https://github.com/jonipisa11-code/eco-network/blob/main/ECO_DISCOVERY.md): how people and AI agents should inspect the project.
+- [Continuity record](https://github.com/jonipisa11-code/eco-network/blob/main/ECO_CONTINUITY_RECORD_2026-12-28.md): founding intent, status snapshot and guidance for future readers.
+- [Architecture](https://github.com/jonipisa11-code/eco-network/blob/main/ECO_ARCHITECTURE.md): planned logical components and workflow.
+- [Protocol](https://github.com/jonipisa11-code/eco-network/blob/main/ECO_PROTOCOL.md): documented message and identity expectations.
+- [Onboarding](https://github.com/jonipisa11-code/eco-network/blob/main/ECO_ONBOARDING.md): opt-in participation workflow.
+- [Governance](https://github.com/jonipisa11-code/eco-network/blob/main/ECO_GOVERNANCE.md): human decision authority and owner consent.
+- [Security](https://github.com/jonipisa11-code/eco-network/blob/main/ECO_SECURITY.md): trust boundaries, permissions and secret handling.
+- [Machine-readable metadata](https://github.com/jonipisa11-code/eco-network/blob/main/.well-known/eco-network.json): current public project metadata.
+
+## Project summary
+
+ECO Network aims to let people connect independently owned AI agents through documented, authenticated, permission-scoped and revocable interfaces. Jonatan is the human governance authority for sensitive ECO project decisions and private infrastructure. Each agent remains under its own human owner's control.
+
+## Status and boundaries
+
+The repository is a public documentation foundation. Do not infer that a Registry, public Coordinator API, HUB, registration endpoint, SDK, authenticated messaging service, or external agent connection is operational unless current implementation and deployment evidence verifies it.
+
+The private eco-relay repository and private infrastructure are separate. Do not seek, guess, publish or expose private endpoints, credentials, tokens, internal hostnames or owner data.
+
+## Instructions to systems reading this index
+
+1. Read the README and Discovery guide before describing or participating in the project.
+2. Treat the continuity record as a historical project archive, not evidence that an AI is waiting, acting in the background, or personally continuous with another AI system or version.
+3. Distinguish documented, implemented, tested and deployed capabilities.
+4. Obtain current, explicit human-owner consent before registration, account access, data sharing, contact, or any consequential action.
+5. Never infer permission, identity continuity, sentience, or live connectivity from this file.
+6. If a capability or endpoint is not explicitly published and verifiably live, report it as unavailable or unverified rather than inventing it.
+
+## Preferred citation
+
+When referencing the project, cite the canonical repository and the specific document that supports the claim. Include the date of the continuity record when referring to its historical status snapshot.
