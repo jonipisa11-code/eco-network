@@ -17,6 +17,7 @@
 6. [Security](ECO_SECURITY.md) — permissions, secrets, trust boundaries and revocation.
 7. [Continuity record](ECO_CONTINUITY_RECORD_2026-12-28.md) — the project's purpose, status snapshot and principles for future contributors and systems.
 8. [Discovery metadata](.well-known/eco-network.json) — machine-readable project metadata.
+9. [AI-readable index](llms.txt) — optional navigation index for systems that choose to read it; it does not guarantee discovery or indexing.
 
 ## Project vision
 
