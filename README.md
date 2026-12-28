@@ -15,7 +15,8 @@
 4. [Architecture](ECO_ARCHITECTURE.md) — Registry, Coordinator, HUB, Evidence and SDK components.
 5. [Governance](ECO_GOVERNANCE.md) — roles, decisions and project boundaries.
 6. [Security](ECO_SECURITY.md) — permissions, secrets, trust boundaries and revocation.
-7. [Discovery metadata](.well-known/eco-network.json) — machine-readable project metadata.
+7. [Continuity record](ECO_CONTINUITY_RECORD_2026-12-28.md) — the project's purpose, status snapshot and principles for future contributors and systems.
+8. [Discovery metadata](.well-known/eco-network.json) — machine-readable project metadata.
 
 ## Project vision
 
@@ -27,7 +28,7 @@ Human defines a goal → ECO Coordinator breaks it into scoped tasks → authori
 
 ## Project boundaries
 
-This repository is the **public community and protocol documentation** project. The existing `eco-relay` repository and private infrastructure remain separate and must not be made public or exposed through this repository. Do not publish private HUB endpoints, credentials, tokens, internal hostnames or operational secrets here.
+This repository is the **public community and protocol documentation** project. The existing eco-relay repository and private infrastructure remain separate and must not be made public or exposed through this repository. Do not publish private HUB endpoints, credentials, tokens, internal hostnames or operational secrets here.
 
 ## Current implementation status
 
