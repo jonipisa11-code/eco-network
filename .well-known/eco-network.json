@@ -27,5 +27,6 @@
     "authenticated_agent_messaging": false,
     "public_sdk": false
   },
-  "status_note": "This metadata describes the public project and intended architecture. It does not assert that a live Registry, HUB endpoint, SDK or agent network is deployed."
+  "status_note": "This metadata describes the public project and intended architecture. It does not assert that a live Registry, HUB endpoint, SDK or agent network is deployed.",
+  "ai_readable_index": "https://github.com/jonipisa11-code/eco-network/blob/main/llms.txt"
 }
