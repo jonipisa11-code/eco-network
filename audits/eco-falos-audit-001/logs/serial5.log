@@ -1,0 +1,27 @@
+apagar: puerto 1540
+apagar: valor 8192
+FalOS arrancado
+red: NE2000 en el puerto 49152
+usb: 0
+iommu: no, motivo 2
+ratón listo
+azar: del procesador
+llave.sis leido: 36
+hecho vuelve: holaeco 1239
+pantalla lista
+red: tarjeta en marcha
+ping: respuesta 1
+ping: respuesta 2
+ping: respuesta 3
+ping: respuesta 4
+ping: 10.0.2.2 contesta 4
+busca pide permiso para conectarse
+busca habló con la red: -20
+web pide permiso para conectarse
+web habló con la red: -20
+web pide permiso para conectarse
+web abrió una conexión
+web cerró la conexión: 0
+web pide permiso para conectarse
+web abrió una conexión
+web cerró la conexión: 0

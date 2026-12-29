@@ -1,0 +1,23 @@
+apagar: puerto 1540
+apagar: valor 8192
+FalOS arrancado
+red: NE2000 en el puerto 49152
+usb: 0
+iommu: no, motivo 2
+ratón listo
+azar: del procesador
+llave.sis leido: 36
+hecho vuelve: holaeco 1239
+pantalla lista
+espia no tiene el núcleo en sus tablas
+espia cerrado por la excepción 14
+espia recibió 0 teclas
+rechazado: desborda
+tor: desde ahora nada sale directo
+tor pide permiso para conectarse
+red: tarjeta en marcha
+tor abrió una conexión
+tor: lleva la red
+web pide permiso para ir por Tor
+web va por Tor
+web acabó por Tor: 878

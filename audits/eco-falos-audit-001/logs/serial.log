@@ -1,0 +1,9 @@
+apagar: puerto 1540
+apagar: valor 8192
+FalOS arrancado
+usb: 0
+iommu: encendido, todo el DMA bloqueado salvo 0 trozos de la BIOS
+ratón listo
+azar: del procesador
+iommu: ningún aparato puede fingir interrupciones
+pantalla lista
